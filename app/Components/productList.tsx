@@ -34,7 +34,6 @@ export default function ProductList({ products }: ProductListProps) {
             />
           </div>
 
-          {/* النصوص والبيانات */}
           <div className="flex flex-col flex-grow">
             <div className="flex justify-between items-start mb-2">
               <h2 className="font-bold text-white text-lg line-clamp-1 group-hover:text-blue-400 transition-colors">

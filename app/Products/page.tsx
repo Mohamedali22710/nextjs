@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import { Suspense } from 'react';
 
-// 1. تحديد الـ Interfaces بدقة أكبر للصور والأسعار
+
 interface Product {
   id: number;
   title: string;
@@ -15,9 +15,8 @@ interface DummyJsonResponse {
   products: Product[];
 }
 
-// مكون منفصل لجلب البيانات (Server Component)
 async function ProductList() {
-  // استخدام cache: 'no-store' يحول الصفحة لـ SSR (بيانات طازجة دائماً)
+
   const res = await fetch('https://dummyjson.com/products', { cache: 'no-store' });
   const data: DummyJsonResponse = await res.json();
 
@@ -52,7 +51,7 @@ export default function ProductsPage() {
         <p className="text-slate-400 mt-2">Explore our latest items with real-time updates.</p>
       </header>
 
-      {/* 2. الـ Suspense هو ما يمنع ريفريش الصفحة كاملة عند التحميل */}
+
       <Suspense fallback={<ProductSkeleton />}>
         <ProductList />
       </Suspense>
@@ -60,7 +59,7 @@ export default function ProductsPage() {
   );
 }
 
-// شكل بسيط للتحميل (Loading State) يظهر مكان المنتجات فقط
+
 function ProductSkeleton() {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">

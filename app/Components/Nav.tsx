@@ -45,7 +45,7 @@ export default async function Navigation() {
   const session = await auth();
   const navs = [...navItems];
 
-  // إذا لم يكن هناك جلسة، أضف زر اللوجين للقائمة
+
   if (!session?.user) {
     if (!navs.find(n => n.name === "Login")) {
        navs.push({ name: "Login", path: "/login" });
@@ -60,7 +60,7 @@ export default async function Navigation() {
         ))}
       </ul>
 
-      {/* الجزء الخاص باليوزر (Profile & Logout) */}
+     
       {session?.user && (
         <div className="flex items-center gap-6 pl-6 border-l border-slate-800">
           <div className="flex items-center gap-3">

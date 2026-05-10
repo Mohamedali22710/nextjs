@@ -4,10 +4,10 @@ import { Product } from "@/types/product";
 import Filter from "../Components/Filter";
 import ProductList from "../Components/productList";
 
-// 1. دالة جلب البيانات من السيرفر
+
 async function getProducts(): Promise<Product[]> {
   const res = await fetch("https://dummyjson.com/products", {
-    next: { revalidate: 3600 }, // تحديث البيانات كل ساعة
+    next: { revalidate: 3600 },
   });
 
   if (!res.ok) throw new Error("Failed to fetch products");
@@ -15,13 +15,13 @@ async function getProducts(): Promise<Product[]> {
   return data.products;
 }
 
-// 2. واجهة الـ Props لـ Next.js 15 (searchParams كـ Promise)
+
 interface PageProps {
   searchParams: Promise<{ category?: string }>;
 }
 
 export default async function ProductsPage({ searchParams }: PageProps) {
-  // جلب البيانات والـ Params في نفس الوقت (Server Side)
+
   const [products, params] = await Promise.all([getProducts(), searchParams]);
   
   const currentFilter = params.category ?? "all";
@@ -33,7 +33,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
 
   return (
     <div className="p-8 bg-slate-950 min-h-screen text-slate-200">
-      {/* Header القسم العلوي */}
+
       <header className="mb-12 text-center">
         <h1 className="text-4xl font-black text-white mb-4 tracking-tight uppercase">
           Marketplace
@@ -43,10 +43,10 @@ export default async function ProductsPage({ searchParams }: PageProps) {
         </p>
       </header>
 
-      {/* مكون الفلترة (Client Component) */}
+      {/* FLITTER */}
       <Filter />
 
-      {/* قائمة المنتجات مع Suspense للتحميل السلس */}
+   
       <Suspense key={currentFilter} fallback={<ProductSkeleton />}>
         <ProductList products={filteredProducts} />
       </Suspense>
@@ -54,7 +54,7 @@ export default async function ProductsPage({ searchParams }: PageProps) {
   );
 }
 
-// 3. مكون الـ Skeleton (بيظهر وقت ما الداتا بتتحمل أو الفلتر بيتغير)
+
 function ProductSkeleton() {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 animate-pulse">
